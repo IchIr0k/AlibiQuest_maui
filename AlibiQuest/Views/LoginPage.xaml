@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlibiQuest.Views.LoginPage" 
+             BackgroundColor="#0b1233">
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+        <Frame BackgroundColor="#121631" CornerRadius="20" BorderColor="#4650f5" HasShadow="False">
+            <Label Text="АЛИБИ" FontSize="36" FontAttributes="Bold" TextColor="#4650f5" HorizontalOptions="Center"/>
+        </Frame>
+
+        <Label Text="АВТОРИЗАЦИЯ" TextColor="White" HorizontalOptions="Center" FontSize="20"/>
+
+        <Frame BackgroundColor="#121631" Padding="20" HasShadow="False">
+            <VerticalStackLayout Spacing="15">
+                <Entry x:Name="entUser" Placeholder="Логин" TextColor="White" PlaceholderColor="Gray"/>
+                <Entry x:Name="entPass" Placeholder="Пароль" IsPassword="True" TextColor="White" PlaceholderColor="Gray"/>
+                <Button Text="ВОЙТИ" Clicked="OnLoginClicked" BackgroundColor="#4650f5" HeightRequest="50"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label Text="Нет аккаунта? Зарегистрироваться" TextColor="Gray" HorizontalOptions="Center">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnGoToRegister"/>
+            </Label.GestureRecognizers>
+        </Label>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,35 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlibiQuest.Views.ProfilePage"
+             BackgroundColor="#0b1233" Title="Профиль">
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Frame BackgroundColor="#121631" BorderColor="#4650f5">
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Label x:Name="lblUser" FontSize="24" TextColor="White" FontAttributes="Bold"/>
+                <Label x:Name="lblStats" TextColor="#4650f5"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Label Text="Мои бронирования:" TextColor="White" FontSize="18"/>
+
+        <CollectionView x:Name="bookingsColl" HeightRequest="300">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BackgroundColor="#121631" Margin="0,5" Padding="10">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding QuestTitle}" TextColor="White" FontAttributes="Bold"/>
+                                <Label Text="{Binding Date}" TextColor="Gray"/>
+                                <Label Text="{Binding Status}" TextColor="#4650f5"/>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Отмена" Clicked="OnCancel" CommandParameter="{Binding Id}" 
+                                    BackgroundColor="#ff4444" HeightRequest="40" FontSize="10"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="ВЫЙТИ" Clicked="OnLogout" BackgroundColor="Gray"/>
+    </VerticalStackLayout>
+</ContentPage>

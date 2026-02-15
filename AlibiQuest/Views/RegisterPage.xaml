@@ -1,0 +1,19 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlibiQuest.Views.RegisterPage"
+             BackgroundColor="#0b1233" Title="Регистрация">
+
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+        <Label Text="СОЗДАТЬ АККАУНТ" TextColor="White" FontSize="24" HorizontalOptions="Center"/>
+
+        <Frame BackgroundColor="#121631" Padding="20">
+            <VerticalStackLayout Spacing="15">
+                <Entry x:Name="entUser" Placeholder="Придумайте логин" TextColor="White" PlaceholderColor="Gray"/>
+                <Entry x:Name="entPass" Placeholder="Придумайте пароль" IsPassword="True" TextColor="White" PlaceholderColor="Gray"/>
+                <Button Text="ЗАРЕГИСТРИРОВАТЬСЯ" Clicked="OnRegisterClicked" BackgroundColor="#4650f5" HeightRequest="50"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="НАЗАД" Clicked="OnBackClicked" BackgroundColor="Transparent" TextColor="Gray"/>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,77 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AlibiQuest.Views.AdminPage"
+             BackgroundColor="#0b1233" Title="Админ-панель">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label x:Name="lblFormTitle" Text="ДОБАВИТЬ КВЕСТ" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+
+            <Entry x:Name="entTitle" Placeholder="Название" TextColor="White"/>
+            <Editor x:Name="entDesc" Placeholder="Описание" HeightRequest="80" TextColor="White"/>
+            <Entry x:Name="entPrice" Placeholder="Цена" Keyboard="Numeric" TextColor="White"/>
+            <Entry x:Name="entPlayers" Placeholder="Кол-во игроков" Keyboard="Numeric" TextColor="White"/>
+
+            <Picker x:Name="pkDifficulty" Title="Сложность" TextColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Легко</x:String>
+                        <x:String>Средне</x:String>
+                        <x:String>Сложно</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Picker x:Name="pkFear" Title="Уровень страха" TextColor="White">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>1</x:String>
+                        <x:String>2</x:String>
+                        <x:String>3</x:String>
+                        <x:String>4</x:String>
+                        <x:String>5</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Жанры:" TextColor="Gray"/>
+            <FlexLayout Wrap="Wrap">
+                <HorizontalStackLayout Margin="5" Spacing="0">
+                    <CheckBox x:Name="cbHorror"/>
+                    <Label Text="Ужасы" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Margin="5" Spacing="0">
+                    <CheckBox x:Name="cbMystic"/>
+                    <Label Text="Мистика" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Margin="5" Spacing="0">
+                    <CheckBox x:Name="cbDetective"/>
+                    <Label Text="Детектив" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Margin="5" Spacing="0">
+                    <CheckBox x:Name="cbAdventure"/>
+                    <Label Text="Приключение" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </FlexLayout>
+
+            <Button x:Name="btnSubmit" Text="СОХРАНИТЬ КВЕСТ" Clicked="OnSaveQuest" BackgroundColor="#4650f5"/>
+            <Button x:Name="btnCancel" Text="ОТМЕНИТЬ РЕДАКТИРОВАНИЕ" IsVisible="False" Clicked="OnCancelEdit" BackgroundColor="Gray"/>
+
+            <BoxView HeightRequest="2" Color="Gray" Margin="0,15"/>
+
+            <Label Text="СПИСОК КВЕСТОВ" TextColor="White" FontAttributes="Bold"/>
+            <CollectionView x:Name="questsEditColl" HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#121631" Margin="0,5" Padding="10" BorderColor="#4650f5">
+                            <Grid ColumnDefinitions="*, Auto, Auto">
+                                <Label Text="{Binding Title}" TextColor="White" VerticalOptions="Center"/>
+                                <Button Grid.Column="1" Text="✎" Clicked="OnEditQuest" CommandParameter="{Binding .}" BackgroundColor="Orange" Margin="5,0"/>
+                                <Button Grid.Column="2" Text="X" Clicked="OnDeleteQuest" CommandParameter="{Binding Id}" BackgroundColor="Red"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
